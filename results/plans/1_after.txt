@@ -1,0 +1,15 @@
+Sort  (cost=1086.34..1087.05 rows=286 width=16) (actual time=0.963..0.976 rows=288 loops=1)
+  Sort Key: collected_at
+  Sort Method: quicksort  Memory: 36kB
+  Buffers: shared hit=295
+  ->  Bitmap Heap Scan on readings  (cost=11.36..1074.67 rows=286 width=16) (actual time=0.091..0.903 rows=288 loops=1)
+        Recheck Cond: ((device_id = 42) AND (collected_at >= '2026-11-30 00:00:00+00'::timestamp with time zone))
+        Heap Blocks: exact=288
+        Buffers: shared hit=292
+        ->  Bitmap Index Scan on readings_device_time  (cost=0.00..11.29 rows=286 width=0) (actual time=0.047..0.047 rows=288 loops=1)
+              Index Cond: ((device_id = 42) AND (collected_at >= '2026-11-30 00:00:00+00'::timestamp with time zone))
+              Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=124
+Planning Time: 0.460 ms
+Execution Time: 1.046 ms

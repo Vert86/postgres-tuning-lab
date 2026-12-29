@@ -1,0 +1,18 @@
+Gather Merge  (cost=59769.25..59796.32 rows=232 width=16) (actual time=74.374..77.771 rows=288 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=10445 read=21434
+  ->  Sort  (cost=58769.23..58769.52 rows=116 width=16) (actual time=72.097..72.103 rows=96 loops=3)
+        Sort Key: collected_at
+        Sort Method: quicksort  Memory: 27kB
+        Buffers: shared hit=10445 read=21434
+        Worker 0:  Sort Method: quicksort  Memory: 29kB
+        Worker 1:  Sort Method: quicksort  Memory: 29kB
+        ->  Parallel Seq Scan on readings  (cost=0.00..58765.25 rows=116 width=16) (actual time=69.473..72.019 rows=96 loops=3)
+              Filter: ((collected_at >= '2026-11-30 00:00:00+00'::timestamp with time zone) AND (device_id = 42))
+              Rows Removed by Filter: 1439904
+              Buffers: shared hit=10331 read=21434
+Planning:
+  Buffers: shared hit=92
+Planning Time: 0.466 ms
+Execution Time: 78.003 ms

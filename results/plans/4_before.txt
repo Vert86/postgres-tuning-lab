@@ -1,0 +1,18 @@
+Unique  (cost=1082.16..605673.23 rows=500 width=16) (actual time=81.935..6115.084 rows=500 loops=1)
+  Buffers: shared hit=4288241 read=48319
+  ->  Incremental Sort  (cost=1082.16..594873.24 rows=4319998 width=16) (actual time=81.932..5922.501 rows=4320000 loops=1)
+        Sort Key: device_id, collected_at DESC
+        Presorted Key: device_id
+        Full-sort Groups: 500  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+        Pre-sorted Groups: 500  Sort Method: quicksort  Average Memory: 790kB  Peak Memory: 790kB
+        Buffers: shared hit=4288241 read=48319
+        ->  Index Scan using readings_device_time on readings  (cost=0.43..258404.19 rows=4319998 width=16) (actual time=62.487..5187.059 rows=4320000 loops=1)
+              Buffers: shared hit=4288235 read=48319
+Planning:
+  Buffers: shared hit=97 read=28
+Planning Time: 0.445 ms
+JIT:
+  Functions: 3
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.199 ms, Inlining 43.341 ms, Optimization 9.105 ms, Emission 10.042 ms, Total 62.686 ms
+Execution Time: 6129.608 ms

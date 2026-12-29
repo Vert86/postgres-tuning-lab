@@ -1,0 +1,16 @@
+Unique  (cost=698742.90..720342.89 rows=500 width=16) (actual time=2152.166..2659.135 rows=500 loops=1)
+  Buffers: shared hit=14847 read=16924, temp read=31709 written=31786
+  ->  Sort  (cost=698742.90..709542.90 rows=4319998 width=16) (actual time=2152.162..2486.011 rows=4320000 loops=1)
+        Sort Key: device_id, collected_at DESC
+        Sort Method: external merge  Disk: 126840kB
+        Buffers: shared hit=14847 read=16924, temp read=31709 written=31786
+        ->  Seq Scan on readings  (cost=0.00..74964.98 rows=4319998 width=16) (actual time=72.578..406.107 rows=4320000 loops=1)
+              Buffers: shared hit=14841 read=16924
+Planning:
+  Buffers: shared hit=125
+Planning Time: 0.353 ms
+JIT:
+  Functions: 3
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.163 ms, Inlining 49.830 ms, Optimization 11.117 ms, Emission 11.586 ms, Total 72.696 ms
+Execution Time: 2682.660 ms

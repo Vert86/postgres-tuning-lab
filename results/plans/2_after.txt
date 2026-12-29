@@ -1,0 +1,9 @@
+Aggregate  (cost=5427.21..5427.23 rows=1 width=40) (actual time=20.952..20.955 rows=1 loops=1)
+  Buffers: shared hit=1190
+  ->  Index Scan using readings_time on readings  (cost=0.43..4672.45 rows=150951 width=4) (actual time=0.036..12.490 rows=144000 loops=1)
+        Index Cond: ((collected_at >= '2026-11-15 00:00:00+00'::timestamp with time zone) AND (collected_at < '2026-11-16 00:00:00+00'::timestamp with time zone))
+        Buffers: shared hit=1190
+Planning:
+  Buffers: shared hit=129
+Planning Time: 0.462 ms
+Execution Time: 21.025 ms

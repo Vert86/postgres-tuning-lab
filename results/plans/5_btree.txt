@@ -1,0 +1,15 @@
+Finalize Aggregate  (cost=28237.47..28237.48 rows=1 width=40) (actual time=70.854..74.442 rows=1 loops=1)
+  Buffers: shared hit=9161
+  ->  Gather  (cost=28237.25..28237.46 rows=2 width=40) (actual time=70.566..74.399 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=9161
+        ->  Partial Aggregate  (cost=27237.25..27237.26 rows=1 width=40) (actual time=68.304..68.305 rows=1 loops=3)
+              Buffers: shared hit=9161
+              ->  Parallel Index Scan using readings_time on readings  (cost=0.43..25149.84 rows=417482 width=4) (actual time=0.076..41.499 rows=336000 loops=3)
+                    Index Cond: ((collected_at >= '2026-11-08 00:00:00+00'::timestamp with time zone) AND (collected_at < '2026-11-15 00:00:00+00'::timestamp with time zone))
+                    Buffers: shared hit=9161
+Planning:
+  Buffers: shared hit=129
+Planning Time: 0.397 ms
+Execution Time: 74.517 ms

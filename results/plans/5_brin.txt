@@ -1,0 +1,20 @@
+Finalize Aggregate  (cost=41411.95..41411.97 rows=1 width=40) (actual time=63.155..67.162 rows=1 loops=1)
+  Buffers: shared hit=7560
+  ->  Gather  (cost=41411.73..41411.94 rows=2 width=40) (actual time=62.934..67.116 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=7560
+        ->  Partial Aggregate  (cost=40411.73..40411.74 rows=1 width=40) (actual time=60.385..60.388 rows=1 loops=3)
+              Buffers: shared hit=7560
+              ->  Parallel Bitmap Heap Scan on readings  (cost=264.97..38319.12 rows=418521 width=4) (actual time=0.598..39.012 rows=336000 loops=3)
+                    Recheck Cond: ((collected_at >= '2026-11-08 00:00:00+00'::timestamp with time zone) AND (collected_at < '2026-11-15 00:00:00+00'::timestamp with time zone))
+                    Rows Removed by Index Recheck: 6357
+                    Heap Blocks: lossy=2846
+                    Buffers: shared hit=7560
+                    ->  Bitmap Index Scan on readings_time_brin  (cost=0.00..13.86 rows=1006265 width=0) (actual time=0.239..0.240 rows=75520 loops=1)
+                          Index Cond: ((collected_at >= '2026-11-08 00:00:00+00'::timestamp with time zone) AND (collected_at < '2026-11-15 00:00:00+00'::timestamp with time zone))
+                          Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=135
+Planning Time: 0.494 ms
+Execution Time: 67.276 ms
